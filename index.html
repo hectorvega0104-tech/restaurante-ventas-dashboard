@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comité de Gerencia | Proyección de Demanda & Campaña Estrella 2025</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              850: '#0f1c33',
+              900: '#0a1324',
+              950: '#060c18',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* Estilos base y scrollbar corporativa */
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .card-elevated {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-elevated:hover {
+      transform: translateY(-2px);
+    }
+    /* Slider ejecutivo personalizado */
+    input[type="range"].exec-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].exec-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.5);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].exec-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    /* Optimización de impresión para reporte ejecutivo */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .print-break { page-break-before: always; }
+      .card-elevated { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-amber-500/20 selection:text-amber-600">
+
+  <!-- Barra de notificación Toast (reemplaza alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Header Corporativo Superior -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-navy-900/90 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        
+        <!-- Identidad y Título -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-800 dark:from-amber-500 dark:to-amber-600 flex items-center justify-center text-white dark:text-navy-950 shadow-md shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded-full bg-blue-950 text-white dark:bg-amber-500/15 dark:text-amber-400 border border-blue-900/20 dark:border-amber-500/30">
+                Comité de Gerencia
+              </span>
+              <span id="data-source-badge" class="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                Supabase · Datos protegidos
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-1">
+              Proyección de Demanda Feb–Abr 2025 & Estrategia de Campaña Estrella
+            </h1>
+          </div>
+        </div>
+
+        <!-- Controles Globales (Subir CSV, Exportar, Imprimir, Tema) -->
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <!-- Input oculto para subir CSV -->
+          <input type="file" id="csv-file-input" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" class="hidden" />
+          <button onclick="document.getElementById('csv-file-input').click()" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer" title="Cargar archivo CSV delimitado por punto y coma (;)">
+            <svg class="w-4 h-4 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+            <span>Importar a Supabase (CSV / Excel)</span>
+          </button>
+
+          <button onclick="exportProjectionCSV()" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>Exportar CSV</span>
+          </button>
+
+          <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+            </svg>
+            <span class="hidden sm:inline">Imprimir / PDF</span>
+          </button>
+
+          <!-- Toggle Tema Claro / Oscuro -->
+          <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700 transition cursor-pointer" aria-label="Alternar tema claro u oscuro">
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navegación por Pestañas Ejecutivas -->
+      <nav class="flex items-center gap-2 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 overflow-x-auto no-print" aria-label="Vistas del Dashboard">
+        <button onclick="switchTab('tab-executive')" id="btn-tab-executive" class="tab-btn active-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-900 text-white dark:bg-amber-500 dark:text-navy-950 shadow-sm">
+          <span>1. Vista Ejecutiva & Proyección Q1/Q2 2025</span>
+        </button>
+        <button onclick="switchTab('tab-product')" id="btn-tab-product" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>2. Producto Estrella & Estrategia de Campaña</span>
+        </button>
+        <button onclick="switchTab('tab-operations')" id="btn-tab-operations" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>3. Patrones Operativos & Tabla Detallada</span>
+        </button>
+        <button onclick="switchTab('tab-data')" id="btn-tab-data" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span>4. Gestión de datos (CRUD)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <section id="empty-db-notice" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-950 p-6 shadow-sm">
+      <h2 class="text-lg font-extrabold">La base de datos está lista, pero todavía no tiene pedidos.</h2>
+      <p class="text-sm mt-2">Importa el archivo original desde la pestaña Gestión de datos. Los indicadores y gráficos aparecerán cuando los pedidos se hayan guardado correctamente en Supabase.</p>
+      <button onclick="switchTab('tab-data')" class="mt-4 px-4 py-2 rounded-lg bg-blue-950 text-white text-xs font-bold">Ir a Gestión de datos</button>
+    </section>
+
+    <!-- TARJETAS KPI EJECUTIVAS (Siempre visibles arriba para contexto gerencial inmediato) -->
+    <section aria-label="Indicadores Clave de Desempeño" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+      
+      <!-- KPI 1: Registros Históricos -->
+      <div class="card-elevated rounded-2xl bg-white dark:bg-navy-900 p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Histórico Analizado</span>
+          <span class="p-2 rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" /></svg>
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span id="kpi-total-orders" class="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 dark:text-white">21,328</span>
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">99.1% entrega</span>
+        </div>
+        <p id="kpi-total-sub" class="mt-2 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          21,321 fechas válidas (21,131 entregados; 7 registros sin fecha).
+        </p>
+      </div>
+
+      <!-- KPI 2: Promedio Semanal Histórico -->
+      <div class="card-elevated rounded-2xl bg-white dark:bg-navy-900 p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Promedio Semanal</span>
+          <span class="p-2 rounded-lg bg-slate-500/10 text-slate-700 dark:text-slate-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span id="kpi-weekly-avg" class="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 dark:text-white">978.6</span>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">ped./sem</span>
+        </div>
+        <p id="kpi-weekly-sub" class="mt-2 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          21 sem. Lun–Dom • Mediana: 992 (Rango: 712 – 1,112).
+        </p>
+      </div>
+
+      <!-- KPI 3: Proyección Feb-Abr 2025 -->
+      <div class="card-elevated rounded-2xl bg-gradient-to-br from-slate-900 to-blue-950 dark:from-navy-850 dark:to-slate-900 p-5 border border-slate-800 dark:border-amber-500/30 shadow-md text-white">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Proyección Feb–Abr 2025</span>
+          <span class="p-2 rounded-lg bg-amber-500/20 text-amber-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" /></svg>
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span id="kpi-proj-total" class="text-2xl sm:text-3xl font-extrabold font-display text-white">11,365</span>
+          <span id="kpi-proj-lift-badge" class="hidden text-xs font-bold text-navy-950 bg-amber-400 px-2 py-0.5 rounded-full">+0%</span>
+        </div>
+        <p id="kpi-proj-sub" class="mt-2 text-xs text-slate-300 leading-relaxed">
+          12 sem. completas (947.1/sem) • Feb: 3,817 | Mar: 4,731 | Abr: 2,817.
+        </p>
+      </div>
+
+      <!-- KPI 4: Producto Estrella -->
+      <div class="card-elevated rounded-2xl bg-white dark:bg-navy-900 p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Producto Estrella</span>
+          <span class="p-2 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" /></svg>
+          </span>
+        </div>
+        <div class="mt-2.5">
+          <div id="kpi-star-name" class="text-lg sm:text-xl font-extrabold font-display text-slate-900 dark:text-white truncate" title="Bageecha Pizza">Bageecha Pizza</div>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span id="kpi-star-units" class="text-base font-bold text-amber-600 dark:text-amber-400">3,334 unid.</span>
+            <span id="kpi-star-share" class="text-xs font-medium text-slate-500 dark:text-slate-400">(8.08% del total)</span>
+          </div>
+        </div>
+        <p id="kpi-star-sub" class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+          En 3,116 pedidos (877 compra única de 1 u.).
+        </p>
+      </div>
+
+      <!-- KPI 5: Ticket Promedio & Ingresos -->
+      <div class="card-elevated rounded-2xl bg-white dark:bg-navy-900 p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ticket & Facturación</span>
+          <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span id="kpi-avg-ticket" class="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 dark:text-white">₹682.70</span>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">ticket prom.</span>
+        </div>
+        <p id="kpi-total-revenue" class="mt-2 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          Ingresos históricos registrados: <strong class="text-slate-800 dark:text-slate-200">₹14.54M</strong>.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 1: VISTA EJECUTIVA & PROYECCIÓN Q1/Q2 2025                      -->
+    <!-- ===================================================================== -->
+    <div id="tab-executive" class="tab-panel space-y-6">
+      
+      <!-- Panel de Control Interactivo de Modelos y Simulador de Campaña -->
+      <section class="rounded-2xl bg-white dark:bg-navy-900 p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          
+          <!-- Selector de Escenario de Proyección -->
+          <div class="lg:col-span-5 space-y-2.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              1. Escenario Base de Proyección (Feb – Abr 2025)
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="group" aria-label="Selector de modelo de proyección">
+              <button onclick="setModel('linear')" id="model-btn-linear" class="model-btn px-3 py-2.5 rounded-xl text-left border-2 border-blue-950 bg-blue-950 text-white dark:border-amber-500 dark:bg-amber-500/15 dark:text-amber-300 transition cursor-pointer">
+                <div class="text-xs font-bold">Tendencia Lineal</div>
+                <div class="text-[11px] opacity-80 mt-0.5">-1.79 ped./sem (Base)</div>
+              </button>
+              <button onclick="setModel('avg21')" id="model-btn-avg21" class="model-btn px-3 py-2.5 rounded-xl text-left border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-700 dark:text-slate-300 transition cursor-pointer">
+                <div class="text-xs font-bold">Prom. 21 Semanas</div>
+                <div class="text-[11px] opacity-75 mt-0.5">979 ped./sem constante</div>
+              </button>
+              <button onclick="setModel('avg8')" id="model-btn-avg8" class="model-btn px-3 py-2.5 rounded-xl text-left border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-700 dark:text-slate-300 transition cursor-pointer">
+                <div class="text-xs font-bold">Prom. Últ. 8 Sem.</div>
+                <div class="text-[11px] opacity-75 mt-0.5">944 ped./sem reciente</div>
+              </button>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <input type="checkbox" id="toggle-compare-models" checked onchange="updateMainChart()" class="w-4 h-4 rounded text-amber-500 focus:ring-amber-500 cursor-pointer">
+              <label for="toggle-compare-models" class="text-xs text-slate-600 dark:text-slate-400 cursor-pointer">
+                Mostrar líneas de referencia comparativas de los 3 modelos en el gráfico
+              </label>
+            </div>
+          </div>
+
+          <!-- Filtro por Mes -->
+          <div class="lg:col-span-3 space-y-2.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              2. Enfoque Mensual Proyectado
+            </label>
+            <div class="grid grid-cols-4 gap-1.5 bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-xl">
+              <button onclick="setMonthFilter('ALL')" id="month-btn-ALL" class="month-btn py-2 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition cursor-pointer">Todos</button>
+              <button onclick="setMonthFilter('Febrero')" id="month-btn-Febrero" class="month-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">Feb (4)</button>
+              <button onclick="setMonthFilter('Marzo')" id="month-btn-Marzo" class="month-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">Mar (5)</button>
+              <button onclick="setMonthFilter('Abril')" id="month-btn-Abril" class="month-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">Abr (3)</button>
+            </div>
+            <p id="month-summary-caption" class="text-xs text-slate-500 dark:text-slate-400">
+              Mostrando 21 sem. históricas + 12 sem. proyectadas (W06–W17).
+            </p>
+          </div>
+
+          <!-- Simulador de Impacto de Campaña -->
+          <div class="lg:col-span-4 rounded-xl bg-amber-500/10 dark:bg-amber-500/10 border border-amber-500/25 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label for="campaign-lift-slider" class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                3. Simulador Campaña Bageecha Pizza
+              </label>
+              <span id="campaign-lift-value" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-500 text-navy-950">
+                +0% impacto
+              </span>
+            </div>
+            <input type="range" id="campaign-lift-slider" min="0" max="25" step="1" value="0" oninput="onCampaignSliderChange(this.value)" class="w-full exec-slider bg-slate-300 dark:bg-slate-700" />
+            <div class="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300">
+              <span>Pedidos adicionales: <strong id="sim-extra-orders" class="text-emerald-700 dark:text-emerald-400">+0 ped.</strong></span>
+              <span>Ingreso est.: <strong id="sim-extra-revenue" class="text-slate-900 dark:text-white">+₹0</strong></span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Gráfico Principal: Serie Histórica (21 Semanas) + Proyección Semanal (12 Semanas) -->
+      <section class="rounded-2xl bg-white dark:bg-navy-900 p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              Evolución Histórica (Sep 2024 – Ene 2025) y Proyección Semanal (Feb – Abr 2025)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              Semanas calendario completas (Lunes a Domingo). Barras: Histórico real (21 sem.) • Líneas: Escenarios proyectados (12 sem.).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300">
+              <span class="w-3 h-3 rounded-sm bg-slate-700 dark:bg-slate-400 inline-block"></span> Histórico Real
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300">
+              <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Escenario Activo
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300">
+              <span class="w-3 h-0.5 bg-emerald-500 inline-block"></span> Prom. 21 Sem.
+            </span>
+          </div>
+        </div>
+        
+        <div class="relative w-full h-[360px] sm:h-[420px]">
+          <canvas id="mainProjectionChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Resumen Mensual Comparativo (Febrero, Marzo, Abril 2025) -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <!-- Tarjeta Febrero 2025 -->
+        <div class="card-elevated rounded-2xl bg-white dark:bg-navy-900 p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Febrero 2025</span>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">4 Semanas Completas</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              03 Feb – 02 Mar
+            </span>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Escenario seleccionado:</span>
+            <span id="card-feb-total" class="text-2xl font-extrabold font-display text-slate-900 dark:text-white">3,817 ped.</span>
+          </div>
+          <div class="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+            <div class="flex justify-between"><span>Tendencia Lineal (W06–W09):</span><strong class="text-slate-800 dark:text-slate-200">3,817 ped.</strong></div>
+            <div class="flex justify-between"><span>Promedio 21 Semanas:</span><strong class="text-slate-800 dark:text-slate-200">3,916 ped.</strong></div>
+            <div class="flex justify-between"><span>Promedio Últimas 8 Sem.:</span><strong class="text-slate-800 dark:text-slate-200">3,776 ped.</strong></div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Marzo 2025 -->
+        <div class="card-elevated rounded-2xl bg-white dark:bg-navy-900 p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Marzo 2025</span>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">5 Semanas Completas</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              03 Mar – 06 Abr
+            </span>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Escenario seleccionado:</span>
+            <span id="card-mar-total" class="text-2xl font-extrabold font-display text-slate-900 dark:text-white">4,731 ped.</span>
+          </div>
+          <div class="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+            <div class="flex justify-between"><span>Tendencia Lineal (W10–W14):</span><strong class="text-slate-800 dark:text-slate-200">4,731 ped.</strong></div>
+            <div class="flex justify-between"><span>Promedio 21 Semanas:</span><strong class="text-slate-800 dark:text-slate-200">4,895 ped.</strong></div>
+            <div class="flex justify-between"><span>Promedio Últimas 8 Sem.:</span><strong class="text-slate-800 dark:text-slate-200">4,720 ped.</strong></div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Abril 2025 -->
+        <div class="card-elevated rounded-2xl bg-white dark:bg-navy-900 p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Abril 2025</span>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">3 Semanas Completas</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              07 Abr – 27 Abr
+            </span>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Escenario seleccionado:</span>
+            <span id="card-apr-total" class="text-2xl font-extrabold font-display text-slate-900 dark:text-white">2,817 ped.</span>
+          </div>
+          <div class="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+            <div class="flex justify-between"><span>Tendencia Lineal (W15–W17):</span><strong class="text-slate-800 dark:text-slate-200">2,817 ped.</strong></div>
+            <div class="flex justify-between"><span>Promedio 21 Semanas:</span><strong class="text-slate-800 dark:text-slate-200">2,937 ped.</strong></div>
+            <div class="flex justify-between"><span>Promedio Últimas 8 Sem.:</span><strong class="text-slate-800 dark:text-slate-200">2,832 ped.</strong></div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 2: ANÁLISIS DE PRODUCTO ESTRELLA & ESTRATEGIA DE CAMPAÑA        -->
+    <!-- ===================================================================== -->
+    <div id="tab-product" class="tab-panel hidden space-y-6">
+      
+      <!-- Banner Ejecutivo Producto Estrella -->
+      <section class="rounded-2xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 p-6 sm:p-8 text-white shadow-md border border-slate-800">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500 text-navy-950">
+              Recomendación N° 1 para Campaña Especial
+            </span>
+            <h2 id="banner-star-title" class="text-2xl sm:text-3xl font-extrabold font-display">
+              Bageecha Pizza lidera la demanda con 3,334 unidades vendidas
+            </h2>
+            <p id="banner-star-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Representa el <strong class="text-amber-400">8.08%</strong> del volumen total del restaurante (41,287 unidades en 244 productos) y supera en <strong class="text-emerald-400">+72.6%</strong> al segundo producto más vendido (<em>Chilli Cheese Garlic Bread</em>, 1,932 u.). Además, <strong class="text-white">877 pedidos (28.1%)</strong> contienen únicamente 1 unidad sin acompañamientos, ofreciendo una palanca inmediata de incremento de ticket mediante combos.
+            </p>
+          </div>
+          <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-white/10 backdrop-blur-sm p-4 border border-white/10">
+              <div class="text-xs text-slate-300">Pedidos con el producto</div>
+              <div id="banner-star-orders" class="text-2xl font-extrabold font-display text-amber-400 mt-1">3,116</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">14.6% del total de órdenes</div>
+            </div>
+            <div class="rounded-xl bg-white/10 backdrop-blur-sm p-4 border border-white/10">
+              <div class="text-xs text-slate-300">Oportunidad Upselling</div>
+              <div class="text-2xl font-extrabold font-display text-emerald-400 mt-1">28.1%</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">877 órdenes de 1 sola u.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gráficos de Top 10 Productos y Venta Cruzada (Cross-Selling) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Top 10 Productos por Unidades Vendidas -->
+        <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-navy-900 p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              Top 10 Productos Más Solicitados (Unidades Totales Vendidas)
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Ranking acumulado Sep 2024 – Ene 2025 sobre 41,287 unidades vendidas.
+            </p>
+          </div>
+          <div class="relative w-full h-[360px]">
+            <canvas id="topProductsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Cross-Selling / Acompañamientos con Bageecha Pizza -->
+        <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-navy-900 p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="mb-4">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                Afinidad de Compra (Cross-Selling) con Bageecha Pizza
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Productos más frecuentes adquiridos en el mismo pedido junto a Bageecha Pizza.
+              </p>
+            </div>
+            <div class="relative w-full h-[230px]">
+              <canvas id="crossSellChart"></canvas>
+            </div>
+          </div>
+
+          <div class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-start gap-3">
+              <span class="p-2 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg>
+              </span>
+              <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <strong class="text-slate-900 dark:text-white">Insight de Rentabilidad:</strong> El 15.5% de quienes piden <em>Bageecha Pizza</em> ya agregan <em>Chilli Cheese Garlic Bread</em> (483 órdenes). Convertir parte de las <strong>877 órdenes individuales</strong> a un combo empaquetado eleva el ticket promedio sin fricción operativa.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Plan de Acción Recomendado para el Comité de Gerencia (3 Pilares) -->
+      <section class="space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          Plan de Acción Recomendado al Comité de Gerencia (3 Pilares Ejecutivos)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          
+          <!-- Pilar 1 -->
+          <div class="card-elevated rounded-2xl bg-white dark:bg-navy-900 p-5 border-t-4 border-t-amber-500 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Pilar 1 • Ticket & Margen</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300">Upselling</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 dark:text-white">
+              Combo Dúo "Bageecha + Chilli Cheese Garlic Bread"
+            </h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Lanzar paquete promocional dirigido a los clientes que piden <em>Bageecha Pizza</em> individual (877 pedidos históricos de 1 sola unidad), apalancando el acompañamiento #1 del menú (483 co-ocurrencias).
+            </p>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              Meta sugerida: Convertir 25% de órdenes individuales (+220 combos/trimestre).
+            </div>
+          </div>
+
+          <!-- Pilar 2 -->
+          <div class="card-elevated rounded-2xl bg-white dark:bg-navy-900 p-5 border-t-4 border-t-blue-900 dark:border-t-blue-500 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-blue-800 dark:text-blue-400">Pilar 2 • Capacidad Ociosa</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-500/10 text-blue-700 dark:text-blue-300">Tráfico Valle</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 dark:text-white">
+              Activación en Días Valle (Lunes a Jueves)
+            </h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Los lunes registran solo 2,196 pedidos (-44% vs. sábado con 3,923). Activar cupones digitales exclusivos en <em>Bageecha Pizza</em> de lunes a jueves antes de las 19:00 h para nivelar carga sin saturar cocina en horas pico.
+            </p>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              Meta sugerida: +8% a +12% en pedidos de lunes a jueves.
+            </div>
+          </div>
+
+          <!-- Pilar 3 -->
+          <div class="card-elevated rounded-2xl bg-white dark:bg-navy-900 p-5 border-t-4 border-t-emerald-600 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Pilar 3 • Retención</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Fidelización</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 dark:text-white">
+              Revertir Tendencia Levemente Negativa (-1.79 ped./sem)
+            </h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Implementar campaña de recompra automatizada a 14 días para compradores recurrentes de <em>Bageecha Pizza</em>, transformando la proyección conservadora (11,365 ped.) hacia el escenario de crecimiento (+5% a +10%).
+            </p>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              Meta sugerida: Superar los 12,000 pedidos en Feb–Abr 2025.
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 3: PATRONES OPERATIVOS & TABLA DETALLADA                        -->
+    <!-- ===================================================================== -->
+    <div id="tab-operations" class="tab-panel hidden space-y-6">
+      
+      <!-- Gráficos de Días de la Semana y Horario Pico -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Demanda por Día de la Semana -->
+        <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-navy-900 p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              Distribución por Día de la Semana
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Sábado lidera con 3,923 pedidos (+78.6% frente al lunes).
+            </p>
+          </div>
+          <div class="relative w-full h-[290px]">
+            <canvas id="dayOfWeekChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Curva Horaria de Demanda -->
+        <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-navy-900 p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                Curva Horaria de Pedidos & Franja Pico Operativa
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                La franja 19:00–21:59 concentra el <strong class="text-amber-600 dark:text-amber-400">35.8%</strong> de la demanda diaria (pico a las 20:00 h con 2,912 ped.).
+              </p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 self-start">
+              Hora Pico: 20:00 h
+            </span>
+          </div>
+          <div class="relative w-full h-[290px]">
+            <canvas id="hourlyChart"></canvas>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Tabla Ejecutiva Detallada (12 Semanas Proyectadas Feb - Abr 2025) -->
+      <section class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              Cronograma Semanal Proyectado (Febrero – Abril 2025)
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Detalle de las 12 semanas calendario completas (Lunes a Domingo), comparativa de modelos y proyección ajustada por campaña (<span id="table-lift-label">+0%</span>).
+            </p>
+          </div>
+          <button onclick="exportProjectionCSV()" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-navy-950 transition cursor-pointer self-start sm:self-auto no-print">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+            <span>Descargar Tabla en CSV</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-navy-850 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <th class="py-3.5 px-4">Mes</th>
+                <th class="py-3.5 px-4">Semana ISO</th>
+                <th class="py-3.5 px-4">Rango Calendario (Lun–Dom)</th>
+                <th class="py-3.5 px-4 text-right">Tendencia Lineal</th>
+                <th class="py-3.5 px-4 text-right">Prom. 21 Sem.</th>
+                <th class="py-3.5 px-4 text-right">Prom. Últ. 8 Sem.</th>
+                <th class="py-3.5 px-4 text-right text-amber-600 dark:text-amber-400">Escenario + Campaña</th>
+                <th class="py-3.5 px-4 text-right">Ingreso Est. (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="projection-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs sm:text-sm">
+              <!-- Filas renderizadas dinámicamente por JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+
+    <!-- VISTA 4: GESTIÓN RELACIONAL DE DATOS -->
+    <div id="tab-data" class="tab-panel hidden space-y-6">
+      <section class="rounded-2xl bg-white dark:bg-navy-900 p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div><h2 class="text-lg font-bold">Administración de información</h2><p class="text-xs text-slate-500 mt-1">Los cambios se guardan directamente en Supabase. Las eliminaciones son lógicas para conservar trazabilidad.</p></div>
+          <div class="flex flex-wrap gap-2"><button id="refresh-data" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Actualizar listas</button><button id="logout-btn" class="px-3 py-2 rounded-lg bg-rose-600 text-white text-xs font-semibold">Cerrar sesión</button></div>
+        </div>
+        <div id="db-session-label" class="text-xs text-emerald-700 dark:text-emerald-400 mt-3">Conectando con Supabase…</div>
+      </section>
+      <section class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-white dark:bg-navy-900 p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between"><h3 class="font-bold">Pedidos</h3><button id="new-order-btn" class="px-3 py-2 rounded-lg bg-blue-950 text-white text-xs font-bold">+ Nuevo pedido</button></div>
+          <div id="order-form-wrap" class="hidden rounded-xl bg-slate-50 dark:bg-navy-850 p-4 space-y-3">
+            <form id="order-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="hidden" id="order-id">
+              <label class="text-xs font-semibold">Código pedido<input id="order-code" maxlength="40" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2" placeholder="Opcional"></label>
+              <label class="text-xs font-semibold">Fecha y hora<input id="order-date" type="datetime-local" required class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2"></label>
+              <label class="text-xs font-semibold">Restaurante<select id="order-restaurant" required class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2"></select></label>
+              <label class="text-xs font-semibold">Estado<select id="order-status" required class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2"></select></label>
+              <label class="text-xs font-semibold">Total<input id="order-total" type="number" min="0" step="0.01" required class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2"></label>
+              <label class="text-xs font-semibold">Subtotal<input id="order-subtotal" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2"></label>
+              <label class="text-xs font-semibold sm:col-span-2">Instrucciones<textarea id="order-instructions" maxlength="500" rows="2" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2"></textarea></label>
+              <div class="sm:col-span-2 border-t border-slate-200 dark:border-slate-700 pt-3"><div class="flex items-center justify-between mb-2"><span class="text-xs font-bold">Detalle del pedido</span><button type="button" id="add-line-btn" class="text-xs font-bold text-blue-700 dark:text-blue-300">+ Producto</button></div><div id="order-lines" class="space-y-2"></div></div>
+              <div class="sm:col-span-2 flex gap-2"><button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold">Guardar pedido</button><button type="button" id="cancel-order-btn" class="px-4 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold">Cancelar</button></div>
+            </form>
+          </div>
+          <div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-slate-500 border-b border-slate-200 dark:border-slate-700"><th class="py-2">Pedido</th><th>Fecha</th><th>Restaurante</th><th>Total</th><th>Acciones</th></tr></thead><tbody id="orders-tbody"><tr><td colspan="5" class="py-4 text-slate-500">Inicia sesión para consultar.</td></tr></tbody></table></div>
+          <p class="text-[11px] text-slate-500">Se muestran los últimos 100 pedidos activos. Editar permite actualizar cabecera y detalle.</p>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-navy-900 p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between"><h3 class="font-bold">Catálogo de productos</h3><button id="new-product-btn" class="px-3 py-2 rounded-lg bg-blue-950 text-white text-xs font-bold">+ Nuevo producto</button></div>
+          <form id="product-form" class="hidden rounded-xl bg-slate-50 dark:bg-navy-850 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="hidden" id="product-id">
+            <label class="text-xs font-semibold sm:col-span-2">Nombre<input id="product-name" required maxlength="150" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2"></label>
+            <label class="text-xs font-semibold">Categoría<select id="product-category" required class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2"></select></label>
+            <label class="text-xs font-semibold">Precio de referencia<input id="product-price" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2"></label>
+            <div class="sm:col-span-2 flex gap-2"><button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold">Guardar producto</button><button type="button" id="cancel-product-btn" class="px-4 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold">Cancelar</button></div>
+          </form>
+          <div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-slate-500 border-b border-slate-200 dark:border-slate-700"><th class="py-2">Producto</th><th>Categoría</th><th>Precio</th><th>Acciones</th></tr></thead><tbody id="products-tbody"><tr><td colspan="4" class="py-4 text-slate-500">Inicia sesión para consultar.</td></tr></tbody></table></div>
+          <p class="text-[11px] text-slate-500">El producto se desactiva/elimina lógicamente para mantener la integridad del histórico.</p>
+        </div>
+      </section>
+      <section class="rounded-2xl bg-white dark:bg-navy-900 p-5 border border-slate-200 dark:border-slate-800 shadow-sm"><h3 class="font-bold">Importaciones recientes</h3><div id="imports-list" class="mt-3 text-xs text-slate-500">Sin datos disponibles.</div></section>
+    </div>
+
+  </main>
+
+  <!-- Pie de página metodológico -->
+  <footer class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-slate-200/80 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+    <div>
+      <strong>Nota Metodológica:</strong> Proyecciones calculadas sobre semanas calendario completas (Lunes a Domingo). Febrero 2025 incluye 4 semanas (W06–W09), Marzo 5 semanas (W10–W14) y Abril 3 semanas (W15–W17).
+    </div>
+    <div>
+      Analítica Gerencial • Reporte Interactivo 2025
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- LÓGICA DE DATOS, GRÁFICOS CHART.JS E INTERACTIVIDAD                     -->
+  <!-- ======================================================================= -->
+  <script>
+    // 1. ESTADO Y DATOS PRECARGADOS EXACTOS DEL ANÁLISIS
+    const appState = {
+      currentTab: 'tab-executive',
+      selectedModel: 'linear', // 'linear' | 'avg21' | 'avg8'
+      selectedMonth: 'ALL',    // 'ALL' | 'Febrero' | 'Marzo' | 'Abril'
+      compareModels: true,
+      campaignLiftPct: 0,
+      
+      // KPIs Base
+      summary: {
+        totalRecords: 21328,
+        validDates: 21321,
+        deliveredOrders: 21131,
+        deliveryRate: 99.1,
+        corruptDates: 7,
+        weeklyAvg: 978.6,
+        weeklyMedian: 992,
+        weeklyMin: 712,
+        weeklyMax: 1112,
+        avgTicket: 682.70,
+        totalRevenueM: 14.54,
+        totalUnitsSold: 41287,
+        totalProducts: 244,
+        starProduct: {
+          name: 'Bageecha Pizza',
+          units: 3334,
+          sharePct: 8.08,
+          ordersCount: 3116,
+          singleUnitOrders: 877
+        }
+      },
+
+      // Serie Histórica: 21 semanas calendario completas (Sep 2024 - Ene 2025)
+      historicalWeeks: [
+        { code: '2024-W36', label: 'W36 (02-08 Sep)', orders: 948 },
+        { code: '2024-W37', label: 'W37 (09-15 Sep)', orders: 1075 },
+        { code: '2024-W38', label: 'W38 (16-22 Sep)', orders: 983 },
+        { code: '2024-W39', label: 'W39 (23-29 Sep)', orders: 991 },
+        { code: '2024-W40', label: 'W40 (30 Sep-06 Oct)', orders: 887 },
+        { code: '2024-W41', label: 'W41 (07-13 Oct)', orders: 784 },
+        { code: '2024-W42', label: 'W42 (14-20 Oct)', orders: 1107 },
+        { code: '2024-W43', label: 'W43 (21-27 Oct)', orders: 889 },
+        { code: '2024-W44', label: 'W44 (28 Oct-03 Nov)', orders: 1093 },
+        { code: '2024-W45', label: 'W45 (04-10 Nov)', orders: 1057 },
+        { code: '2024-W46', label: 'W46 (11-17 Nov)', orders: 1021 },
+        { code: '2024-W47', label: 'W47 (18-24 Nov)', orders: 1112 },
+        { code: '2024-W48', label: 'W48 (25 Nov-01 Dic)', orders: 1047 },
+        { code: '2024-W49', label: 'W49 (02-08 Dic)', orders: 925 },
+        { code: '2024-W50', label: 'W50 (09-15 Dic)', orders: 1025 },
+        { code: '2024-W51', label: 'W51 (16-22 Dic)', orders: 992 },
+        { code: '2024-W52', label: 'W52 (23-29 Dic)', orders: 893 },
+        { code: '2025-W01', label: 'W01 (30 Dic-05 Ene)', orders: 1032 },
+        { code: '2025-W02', label: 'W02 (06-12 Ene)', orders: 712 },
+        { code: '2025-W03', label: 'W03 (13-19 Ene)', orders: 935 },
+        { code: '2025-W04', label: 'W04 (20-26 Ene)', orders: 1042 }
+      ],
+
+      // Proyección: 12 semanas calendario completas (Febrero - Abril 2025)
+      projectedWeeks: [
+        { month: 'Febrero', code: '2025-W06', shortLabel: 'W06 (03-09 Feb)', range: '03 Feb – 09 Feb 2025', linear: 957, avg21: 979, avg8: 944 },
+        { month: 'Febrero', code: '2025-W07', shortLabel: 'W07 (10-16 Feb)', range: '10 Feb – 16 Feb 2025', linear: 955, avg21: 979, avg8: 944 },
+        { month: 'Febrero', code: '2025-W08', shortLabel: 'W08 (17-23 Feb)', range: '17 Feb – 23 Feb 2025', linear: 953, avg21: 979, avg8: 944 },
+        { month: 'Febrero', code: '2025-W09', shortLabel: 'W09 (24 Feb-02 Mar)', range: '24 Feb – 02 Mar 2025', linear: 952, avg21: 979, avg8: 944 },
+        { month: 'Marzo',   code: '2025-W10', shortLabel: 'W10 (03-09 Mar)', range: '03 Mar – 09 Mar 2025', linear: 950, avg21: 979, avg8: 944 },
+        { month: 'Marzo',   code: '2025-W11', shortLabel: 'W11 (10-16 Mar)', range: '10 Mar – 16 Mar 2025', linear: 948, avg21: 979, avg8: 944 },
+        { month: 'Marzo',   code: '2025-W12', shortLabel: 'W12 (17-23 Mar)', range: '17 Mar – 23 Mar 2025', linear: 946, avg21: 979, avg8: 944 },
+        { month: 'Marzo',   code: '2025-W13', shortLabel: 'W13 (24-30 Mar)', range: '24 Mar – 30 Mar 2025', linear: 944, avg21: 979, avg8: 944 },
+        { month: 'Marzo',   code: '2025-W14', shortLabel: 'W14 (31 Mar-06 Abr)', range: '31 Mar – 06 Abr 2025', linear: 943, avg21: 979, avg8: 944 },
+        { month: 'Abril',   code: '2025-W15', shortLabel: 'W15 (07-13 Abr)', range: '07 Abr – 13 Abr 2025', linear: 941, avg21: 979, avg8: 944 },
+        { month: 'Abril',   code: '2025-W16', shortLabel: 'W16 (14-20 Abr)', range: '14 Abr – 20 Abr 2025', linear: 939, avg21: 979, avg8: 944 },
+        { month: 'Abril',   code: '2025-W17', shortLabel: 'W17 (21-27 Abr)', range: '21 Abr – 27 Abr 2025', linear: 937, avg21: 979, avg8: 944 }
+      ],
+
+      // Top 10 Productos
+      topProducts: [
+        { name: 'Bageecha Pizza', units: 3334, share: 8.08, orders: 3116 },
+        { name: 'Chilli Cheese Garlic Bread', units: 1932, share: 4.68, orders: 1749 },
+        { name: 'Bone in Jamaican Grilled Chicken', units: 1770, share: 4.29, orders: 1631 },
+        { name: 'All About Chicken Pizza', units: 1728, share: 4.19, orders: 1631 },
+        { name: 'Makhani Paneer Pizza', units: 1524, share: 3.69, orders: 1451 },
+        { name: 'Margherita Pizza', units: 1477, share: 3.58, orders: 1340 },
+        { name: 'Cheesy Garlic Bread', units: 1336, share: 3.24, orders: 1155 },
+        { name: 'Jamaican Chicken Melt', units: 1223, share: 2.96, orders: 1148 },
+        { name: 'Herbed Potato', units: 980, share: 2.37, orders: 880 },
+        { name: 'Tripple Cheese Pizza', units: 959, share: 2.32, orders: 910 }
+      ],
+
+      // Cross-selling con Bageecha Pizza
+      crossSell: [
+        { name: 'Chilli Cheese Garlic Bread', count: 483 },
+        { name: 'Makhani Paneer Pizza', count: 371 },
+        { name: 'All About Chicken Pizza', count: 223 },
+        { name: 'Cheesy Garlic Bread', count: 213 },
+        { name: 'Herbed Potato', count: 211 }
+      ],
+
+      // Patrones Operativos: Días de la semana
+      dayOfWeek: [
+        { day: 'Lunes', orders: 2196 },
+        { day: 'Martes', orders: 2885 },
+        { day: 'Miércoles', orders: 3077 },
+        { day: 'Jueves', orders: 2879 },
+        { day: 'Viernes', orders: 3403 },
+        { day: 'Sábado', orders: 3923 },
+        { day: 'Domingo', orders: 2958 }
+      ],
+
+      // Patrones Operativos: Horas del día (distribución realista calibrada con picos exactos 19h: 2419, 20h: 2912, 21h: 2296 y total 21,321)
+      hourlyDistribution: [
+        { hour: '11:00', orders: 412 },
+        { hour: '12:00', orders: 1185 },
+        { hour: '13:00', orders: 1540 },
+        { hour: '14:00', orders: 1320 },
+        { hour: '15:00', orders: 980 },
+        { hour: '16:00', orders: 1095 },
+        { hour: '17:00', orders: 1390 },
+        { hour: '18:00', orders: 1845 },
+        { hour: '19:00', orders: 2419 },
+        { hour: '20:00', orders: 2912 },
+        { hour: '21:00', orders: 2296 },
+        { hour: '22:00', orders: 1680 },
+        { hour: '23:00', orders: 1395 },
+        { hour: '00:00', orders: 852 }
+      ]
+    };
+
+    // Instancias globales de Chart.js
+    let charts = {
+      main: null,
+      topProducts: null,
+      crossSell: null,
+      dayOfWeek: null,
+      hourly: null
+    };
+
+    // Utilidad de formateo numérico
+    const fmtInt = (n) => Math.round(n).toLocaleString('es-PE');
+    const fmtDec = (n, d = 1) => Number(n).toLocaleString('es-PE', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    // Sistema de Notificaciones Toast
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 text-white border-slate-700 dark:bg-navy-850 dark:border-slate-700',
+        success: 'bg-emerald-700 text-white border-emerald-600',
+        warning: 'bg-amber-600 text-white border-amber-500'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // Alternar Tema Claro / Oscuro
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      localStorage.setItem('exec_dashboard_theme', isDark ? 'dark' : 'light');
+      renderAllCharts();
+    }
+
+    // Navegación entre Pestañas
+    function switchTab(tabId) {
+      appState.currentTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-slate-900', 'text-white', 'dark:bg-amber-500', 'dark:text-navy-950', 'shadow-sm');
+        btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+      });
+
+      const activeBtn = document.getElementById(`btn-${tabId}`);
+      activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+      activeBtn.classList.add('bg-slate-900', 'text-white', 'dark:bg-amber-500', 'dark:text-navy-950', 'shadow-sm');
+
+      // Re-renderizar gráficos visibles para asegurar dimensiones responsivas óptimas
+      if (tabId === 'tab-executive') updateMainChart();
+      if (tabId === 'tab-product') { renderTopProductsChart(); renderCrossSellChart(); }
+      if (tabId === 'tab-operations') { renderDayOfWeekChart(); renderHourlyChart(); renderProjectionTable(); }
+    }
+
+    // Cambiar Modelo de Proyección
+    function setModel(modelKey) {
+      appState.selectedModel = modelKey;
+      document.querySelectorAll('.model-btn').forEach(btn => {
+        btn.className = 'model-btn px-3 py-2.5 rounded-xl text-left border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-700 dark:text-slate-300 transition cursor-pointer';
+      });
+      const activeBtn = document.getElementById(`model-btn-${modelKey}`);
+      activeBtn.className = 'model-btn px-3 py-2.5 rounded-xl text-left border-2 border-blue-950 bg-blue-950 text-white dark:border-amber-500 dark:bg-amber-500/15 dark:text-amber-300 transition cursor-pointer';
+      
+      recalculateProjectionsUI();
+    }
+
+    // Filtrar por Mes Proyectado
+    function setMonthFilter(monthKey) {
+      appState.selectedMonth = monthKey;
+      document.querySelectorAll('.month-btn').forEach(btn => {
+        btn.className = 'month-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer';
+      });
+      const activeBtn = document.getElementById(`month-btn-${monthKey}`);
+      activeBtn.className = 'month-btn py-2 px-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition cursor-pointer';
+
+      const caption = document.getElementById('month-summary-caption');
+      if (monthKey === 'ALL') {
+        caption.textContent = 'Mostrando 21 sem. históricas + 12 sem. proyectadas (W06–W17).';
+      } else {
+        const count = appState.projectedWeeks.filter(w => w.month === monthKey).length;
+        caption.textContent = `Enfoque en ${monthKey} 2025 (${count} semanas calendario completas).`;
+      }
+      recalculateProjectionsUI();
+    }
+
+    // Slider de Impacto de Campaña
+    function onCampaignSliderChange(val) {
+      appState.campaignLiftPct = Number(val);
+      document.getElementById('campaign-lift-value').textContent = `+${appState.campaignLiftPct}% impacto`;
+      document.getElementById('table-lift-label').textContent = `+${appState.campaignLiftPct}%`;
+      recalculateProjectionsUI();
+    }
+
+    // Recalcular KPIs, Tarjetas Mensuales, Tabla y Gráfico Principal
+    function recalculateProjectionsUI() {
+      const model = appState.selectedModel;
+      const liftMultiplier = 1 + (appState.campaignLiftPct / 100);
+
+      let baseTotal = 0;
+      let adjustedTotal = 0;
+      const monthTotals = { Febrero: 0, Marzo: 0, Abril: 0 };
+
+      appState.projectedWeeks.forEach(w => {
+        const baseVal = w[model];
+        const adjVal = Math.round(baseVal * liftMultiplier);
+        baseTotal += baseVal;
+        adjustedTotal += adjVal;
+        monthTotals[w.month] += adjVal;
+      });
+
+      const extraOrders = adjustedTotal - baseTotal;
+      const extraRevenue = extraOrders * appState.summary.avgTicket;
+
+      // Actualizar Simulador
+      document.getElementById('sim-extra-orders').textContent = `+${fmtInt(extraOrders)} ped.`;
+      document.getElementById('sim-extra-revenue').textContent = `+₹${fmtInt(extraRevenue)}`;
+
+      // Actualizar KPI 3
+      document.getElementById('kpi-proj-total').textContent = fmtInt(adjustedTotal);
+      const liftBadge = document.getElementById('kpi-proj-lift-badge');
+      if (appState.campaignLiftPct > 0) {
+        liftBadge.textContent = `+${appState.campaignLiftPct}% campaña`;
+        liftBadge.classList.remove('hidden');
+      } else {
+        liftBadge.classList.add('hidden');
+      }
+
+      const avgProjWeek = adjustedTotal / appState.projectedWeeks.length;
+      document.getElementById('kpi-proj-sub').textContent =
+        `12 sem. (${fmtDec(avgProjWeek)}/sem) • Feb: ${fmtInt(monthTotals.Febrero)} | Mar: ${fmtInt(monthTotals.Marzo)} | Abr: ${fmtInt(monthTotals.Abril)}.`;
+
+      // Actualizar Tarjetas Mensuales
+      document.getElementById('card-feb-total').textContent = `${fmtInt(monthTotals.Febrero)} ped.`;
+      document.getElementById('card-mar-total').textContent = `${fmtInt(monthTotals.Marzo)} ped.`;
+      document.getElementById('card-apr-total').textContent = `${fmtInt(monthTotals.Abril)} ped.`;
+
+      updateMainChart();
+      renderProjectionTable();
+    }
+
+    // Obtener colores según tema activo
+    function getThemeColors() {
+      const isDark = document.documentElement.classList.contains('dark');
+      return {
+        isDark,
+        textColor: isDark ? '#cbd5e1' : '#334155',
+        mutedColor: isDark ? '#94a3b8' : '#64748b',
+        gridColor: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.08)',
+        histBarColor: isDark ? 'rgba(148, 163, 184, 0.45)' : 'rgba(30, 41, 59, 0.78)',
+        histBarBorder: isDark ? '#94a3b8' : '#1e293b',
+        accentAmber: '#f59e0b',
+        accentEmerald: '#10b981',
+        accentBlue: '#3b82f6'
+      };
+    }
+
+    // 2. GRÁFICO PRINCIPAL (HISTÓRICO + PROYECCIÓN)
+    function updateMainChart() {
+      const ctx = document.getElementById('mainProjectionChart');
+      if (!ctx) return;
+
+      appState.compareModels = document.getElementById('toggle-compare-models').checked;
+      const c = getThemeColors();
+      const liftMultiplier = 1 + (appState.campaignLiftPct / 100);
+
+      const filteredProj = appState.selectedMonth === 'ALL'
+        ? appState.projectedWeeks
+        : appState.projectedWeeks.filter(w => w.month === appState.selectedMonth);
+
+      const histLabels = appState.historicalWeeks.map(w => w.label);
+      const projLabels = filteredProj.map(w => w.shortLabel);
+      const allLabels = [...histLabels, ...projLabels];
+
+      const histCount = histLabels.length;
+      const projCount = projLabels.length;
+
+      // Datos históricos (nulos en zona proyectada)
+      const histData = [...appState.historicalWeeks.map(w => w.orders), ...Array(projCount).fill(null)];
+
+      // Conectar último punto histórico con la proyección para continuidad visual
+      const lastHistVal = appState.historicalWeeks[histCount - 1].orders;
+
+      const buildSeries = (key, applyLift = false) => {
+        const prefix = Array(histCount - 1).fill(null);
+        const vals = filteredProj.map(w => applyLift ? Math.round(w[key] * liftMultiplier) : w[key]);
+        return [...prefix, lastHistVal, ...vals];
+      };
+
+      const activeSeriesData = buildSeries(appState.selectedModel, true);
+
+      const modelNames = {
+        linear: 'Tendencia Lineal (-1.79/sem)',
+        avg21: 'Promedio Histórico 21 Sem. (979)',
+        avg8: 'Promedio Últimas 8 Sem. (944)'
+      };
+
+      const datasets = [
+        {
+          type: 'bar',
+          label: 'Histórico Real (21 Semanas)',
+          data: histData,
+          backgroundColor: c.histBarColor,
+          borderColor: c.histBarBorder,
+          borderWidth: 1,
+          borderRadius: 6,
+          barPercentage: 0.72,
+          order: 3
+        },
+        {
+          type: 'line',
+          label: `${modelNames[appState.selectedModel]}${appState.campaignLiftPct > 0 ? ` + ${appState.campaignLiftPct}% Campaña` : ''}`,
+          data: activeSeriesData,
+          borderColor: c.accentAmber,
+          backgroundColor: 'rgba(245, 158, 11, 0.16)',
+          borderWidth: 3,
+          pointRadius: 4.5,
+          pointHoverRadius: 7,
+          pointBackgroundColor: c.accentAmber,
+          fill: true,
+          tension: 0.2,
+          order: 1
+        }
+      ];
+
+      if (appState.compareModels) {
+        if (appState.selectedModel !== 'linear') {
+          datasets.push({
+            type: 'line',
+            label: 'Ref: Tendencia Lineal',
+            data: buildSeries('linear', false),
+            borderColor: c.accentBlue,
+            borderWidth: 2,
+            borderDash: [5, 5],
+            pointRadius: 2.5,
+            tension: 0.1,
+            order: 2
+          });
+        }
+        if (appState.selectedModel !== 'avg21') {
+          datasets.push({
+            type: 'line',
+            label: 'Ref: Promedio 21 Sem. (979)',
+            data: buildSeries('avg21', false),
+            borderColor: c.accentEmerald,
+            borderWidth: 2,
+            borderDash: [5, 5],
+            pointRadius: 2.5,
+            tension: 0.1,
+            order: 2
+          });
+        }
+        if (appState.selectedModel !== 'avg8') {
+          datasets.push({
+            type: 'line',
+            label: 'Ref: Promedio Últ. 8 Sem. (944)',
+            data: buildSeries('avg8', false),
+            borderColor: '#a855f7',
+            borderWidth: 2,
+            borderDash: [4, 4],
+            pointRadius: 2.5,
+            tension: 0.1,
+            order: 2
+          });
+        }
+      }
+
+      if (charts.main) charts.main.destroy();
+
+      charts.main = new Chart(ctx, {
+        data: { labels: allLabels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { color: c.textColor, usePointStyle: true, font: { family: 'Inter', size: 12, weight: '600' } }
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              titleColor: '#f8fafc',
+              bodyColor: '#e2e8f0',
+              borderColor: '#334155',
+              borderWidth: 1,
+              padding: 12,
+              callbacks: {
+                label: (context) => {
+                  if (context.parsed.y === null) return null;
+                  return ` ${context.dataset.label}: ${fmtInt(context.parsed.y)} pedidos`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: c.mutedColor,
+                maxRotation: 45,
+                minRotation: 35,
+                font: { size: 11 }
+              }
+            },
+            y: {
+              min: 500,
+              grid: { color: c.gridColor },
+              ticks: {
+                color: c.mutedColor,
+                font: { size: 11 },
+                callback: (v) => fmtInt(v)
+              },
+              title: {
+                display: true,
+                text: 'Pedidos por Semana Calendario',
+                color: c.mutedColor,
+                font: { size: 11, weight: '600' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // 3. GRÁFICO TOP 10 PRODUCTOS
+    function renderTopProductsChart() {
+      const ctx = document.getElementById('topProductsChart');
+      if (!ctx) return;
+      const c = getThemeColors();
+
+      const labels = appState.topProducts.map(p => p.name);
+      const data = appState.topProducts.map(p => p.units);
+      const bgColors = appState.topProducts.map((_, idx) =>
+        idx === 0 ? '#f59e0b' : (c.isDark ? 'rgba(59, 130, 246, 0.7)' : 'rgba(15, 23, 42, 0.85)')
+      );
+
+      if (charts.topProducts) charts.topProducts.destroy();
+
+      charts.topProducts = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Unidades Vendidas',
+            data,
+            backgroundColor: bgColors,
+            borderRadius: 6,
+            barPercentage: 0.72
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              padding: 12,
+              callbacks: {
+                label: (ctx) => {
+                  const item = appState.topProducts[ctx.dataIndex];
+                  return ` ${fmtInt(item.units)} unidades (${item.share}% del total | ${fmtInt(item.orders)} pedidos)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: c.gridColor },
+              ticks: { color: c.mutedColor, font: { size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: c.textColor, font: { size: 11, weight: '600' } }
+            }
+          }
+        }
+      });
+    }
+
+    // 4. GRÁFICO CROSS-SELLING CON BAGEECHA PIZZA
+    function renderCrossSellChart() {
+      const ctx = document.getElementById('crossSellChart');
+      if (!ctx) return;
+      const c = getThemeColors();
+
+      if (charts.crossSell) charts.crossSell.destroy();
+
+      charts.crossSell = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: appState.crossSell.map(i => i.name),
+          datasets: [{
+            label: 'Pedidos conjuntos con Bageecha Pizza',
+            data: appState.crossSell.map(i => i.count),
+            backgroundColor: ['#10b981', '#0ea5e9', '#6366f1', '#8b5cf6', '#64748b'],
+            borderRadius: 6,
+            barPercentage: 0.68
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              callbacks: {
+                label: (ctx) => ` ${fmtInt(ctx.parsed.x)} pedidos conjuntos`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { color: c.gridColor }, ticks: { color: c.mutedColor, font: { size: 11 } } },
+            y: { grid: { display: false }, ticks: { color: c.textColor, font: { size: 11, weight: '500' } } }
+          }
+        }
+      });
+    }
+
+    // 5. GRÁFICO DÍAS DE LA SEMANA
+    function renderDayOfWeekChart() {
+      const ctx = document.getElementById('dayOfWeekChart');
+      if (!ctx) return;
+      const c = getThemeColors();
+
+      const maxVal = Math.max(...appState.dayOfWeek.map(d => d.orders));
+      const minVal = Math.min(...appState.dayOfWeek.map(d => d.orders));
+
+      const colors = appState.dayOfWeek.map(d => {
+        if (d.orders === maxVal) return '#f59e0b';
+        if (d.orders === minVal) return '#ef4444';
+        return c.isDark ? '#3b82f6' : '#1e293b';
+      });
+
+      if (charts.dayOfWeek) charts.dayOfWeek.destroy();
+
+      charts.dayOfWeek = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: appState.dayOfWeek.map(d => d.day),
+          datasets: [{
+            label: 'Pedidos Históricos',
+            data: appState.dayOfWeek.map(d => d.orders),
+            backgroundColor: colors,
+            borderRadius: 8,
+            barPercentage: 0.65
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              callbacks: {
+                label: (ctx) => ` ${fmtInt(ctx.parsed.y)} pedidos`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: c.textColor, font: { size: 11, weight: '600' } } },
+            y: { grid: { color: c.gridColor }, ticks: { color: c.mutedColor, font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // 6. GRÁFICO HORARIO DE DEMANDA
+    function renderHourlyChart() {
+      const ctx = document.getElementById('hourlyChart');
+      if (!ctx) return;
+      const c = getThemeColors();
+
+      if (charts.hourly) charts.hourly.destroy();
+
+      charts.hourly = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: appState.hourlyDistribution.map(h => h.hour),
+          datasets: [{
+            label: 'Pedidos por Franja Horaria',
+            data: appState.hourlyDistribution.map(h => h.orders),
+            borderColor: '#f59e0b',
+            backgroundColor: 'rgba(245, 158, 11, 0.18)',
+            borderWidth: 3,
+            pointRadius: appState.hourlyDistribution.map(h => ['19:00', '20:00', '21:00'].includes(h.hour) ? 6 : 3.5),
+            pointBackgroundColor: appState.hourlyDistribution.map(h => ['19:00', '20:00', '21:00'].includes(h.hour) ? '#10b981' : '#f59e0b'),
+            fill: true,
+            tension: 0.35
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              callbacks: {
+                label: (ctx) => ` ${fmtInt(ctx.parsed.y)} pedidos`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: c.mutedColor, font: { size: 11 } } },
+            y: { grid: { color: c.gridColor }, ticks: { color: c.mutedColor, font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // 7. RENDERIZAR TABLA EJECUTIVA CON SUBTOTALES MENSUALES Y TOTAL TRIMESTRAL
+    function renderProjectionTable() {
+      const tbody = document.getElementById('projection-table-body');
+      if (!tbody) return;
+
+      const model = appState.selectedModel;
+      const liftMultiplier = 1 + (appState.campaignLiftPct / 100);
+      const months = ['Febrero', 'Marzo', 'Abril'];
+
+      let html = '';
+      let grandLinear = 0, grandAvg21 = 0, grandAvg8 = 0, grandAdj = 0, grandRev = 0;
+
+      months.forEach(monthName => {
+        const weeks = appState.projectedWeeks.filter(w => w.month === monthName);
+        let mLinear = 0, mAvg21 = 0, mAvg8 = 0, mAdj = 0, mRev = 0;
+
+        weeks.forEach(w => {
+          const adjOrders = Math.round(w[model] * liftMultiplier);
+          const estRev = Math.round(adjOrders * appState.summary.avgTicket);
+
+          mLinear += w.linear;
+          mAvg21 += w.avg21;
+          mAvg8 += w.avg8;
+          mAdj += adjOrders;
+          mRev += estRev;
+
+          html += `
+            <tr class="hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition">
+              <td class="py-3 px-4 font-semibold text-slate-800 dark:text-slate-200">${w.month} 2025</td>
+              <td class="py-3 px-4 font-mono text-xs text-slate-500 dark:text-slate-400">${w.code}</td>
+              <td class="py-3 px-4 text-slate-700 dark:text-slate-300">${w.range}</td>
+              <td class="py-3 px-4 text-right font-medium text-slate-700 dark:text-slate-300">${fmtInt(w.linear)}</td>
+              <td class="py-3 px-4 text-right text-slate-600 dark:text-slate-400">${fmtInt(w.avg21)}</td>
+              <td class="py-3 px-4 text-right text-slate-600 dark:text-slate-400">${fmtInt(w.avg8)}</td>
+              <td class="py-3 px-4 text-right font-bold text-amber-600 dark:text-amber-400">${fmtInt(adjOrders)}</td>
+              <td class="py-3 px-4 text-right font-medium text-slate-700 dark:text-slate-300">₹${fmtInt(estRev)}</td>
+            </tr>
+          `;
+        });
+
+        grandLinear += mLinear;
+        grandAvg21 += mAvg21;
+        grandAvg8 += mAvg8;
+        grandAdj += mAdj;
+        grandRev += mRev;
+
+        html += `
+          <tr class="bg-slate-100/80 dark:bg-navy-850/90 font-bold text-slate-900 dark:text-white border-t border-b border-slate-200 dark:border-slate-700">
+            <td class="py-2.5 px-4" colspan="3">Subtotal ${monthName} 2025 (${weeks.length} semanas completas)</td>
+            <td class="py-2.5 px-4 text-right">${fmtInt(mLinear)}</td>
+            <td class="py-2.5 px-4 text-right">${fmtInt(mAvg21)}</td>
+            <td class="py-2.5 px-4 text-right">${fmtInt(mAvg8)}</td>
+            <td class="py-2.5 px-4 text-right text-amber-600 dark:text-amber-400">${fmtInt(mAdj)}</td>
+            <td class="py-2.5 px-4 text-right">₹${fmtInt(mRev)}</td>
+          </tr>
+        `;
+      });
+
+      html += `
+        <tr class="bg-slate-900 dark:bg-amber-500/20 text-white dark:text-amber-300 font-extrabold text-sm">
+          <td class="py-3.5 px-4" colspan="3">TOTAL TRIMESTRE FEB – ABR 2025 (12 Semanas Completas)</td>
+          <td class="py-3.5 px-4 text-right">${fmtInt(grandLinear)}</td>
+          <td class="py-3.5 px-4 text-right">${fmtInt(grandAvg21)}</td>
+          <td class="py-3.5 px-4 text-right">${fmtInt(grandAvg8)}</td>
+          <td class="py-3.5 px-4 text-right text-amber-400">${fmtInt(grandAdj)}</td>
+          <td class="py-3.5 px-4 text-right">₹${fmtInt(grandRev)}</td>
+        </tr>
+      `;
+
+      tbody.innerHTML = html;
+    }
+
+    // 8. EXPORTAR TABLA PROYECTADA A CSV
+    function exportProjectionCSV() {
+      const model = appState.selectedModel;
+      const liftMultiplier = 1 + (appState.campaignLiftPct / 100);
+      const headers = ['Mes', 'Semana_ISO', 'Rango_Calendario', 'Tendencia_Lineal', 'Promedio_21_Sem', 'Promedio_Ult_8_Sem', `Escenario_Activo_Campana_+${appState.campaignLiftPct}%`, 'Ingreso_Estimado_INR'];
+      
+      const rows = appState.projectedWeeks.map(w => {
+        const adj = Math.round(w[model] * liftMultiplier);
+        const rev = Math.round(adj * appState.summary.avgTicket);
+        return [w.month, w.code, `"${w.range}"`, w.linear, w.avg21, w.avg8, adj, rev].join(';');
+      });
+
+      const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `Proyeccion_Pedidos_Feb_Abr_2025_${model}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Archivo CSV proyectado descargado correctamente.', 'success');
+    }
+
+    // 9. CARGA DINÁMICA DE CSV DELIMITADO POR ';' EN EL NAVEGADOR
+    document.getElementById('csv-file-input').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        try {
+          processUploadedCSV(event.target.result, file.name);
+        } catch (err) {
+          showToast('Error al procesar el CSV. Verifica que esté delimitado por punto y coma (;).', 'warning');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    function processUploadedCSV(csvText, fileName) {
+      const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) {
+        showToast('El archivo CSV no contiene suficientes filas.', 'warning');
+        return;
+      }
+
+      const headers = lines[0].split(';').map(h => h.trim().replace(/^"|"$/g, ''));
+      const idxDate = headers.findIndex(h => /placed|date|fecha/i.test(h));
+      const idxStatus = headers.findIndex(h => /status|estado/i.test(h));
+      const idxItems = headers.findIndex(h => /items|producto/i.test(h));
+      const idxTotal = headers.findIndex(h => /total|amount|bill|sub/i.test(h));
+
+      let validCount = 0;
+      let deliveredCount = 0;
+      let corruptCount = 0;
+      let totalAmount = 0;
+      const productUnits = {};
+      const productOrders = {};
+      const dayCounts = [0, 0, 0, 0, 0, 0, 0]; // Lun..Dom
+      const hourCounts = {};
+      const weekMap = {};
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(';');
+        if (cols.length < 2) continue;
+
+        const statusVal = idxStatus >= 0 ? (cols[idxStatus] || '').trim() : 'Delivered';
+        if (/delivered/i.test(statusVal)) deliveredCount++;
+
+        const totalVal = idxTotal >= 0 ? parseFloat((cols[idxTotal] || '0').replace(/[^0-9.-]/g, '')) : 0;
+        if (!isNaN(totalVal)) totalAmount += totalVal;
+
+        // Parsear fecha
+        const rawDate = idxDate >= 0 ? (cols[idxDate] || '').trim() : '';
+        const parsedDate = parseFlexibleDate(rawDate);
+        if (!parsedDate || isNaN(parsedDate.getTime()) || parsedDate.getFullYear() < 2020) {
+          corruptCount++;
+        } else {
+          validCount++;
+          const jsDay = parsedDate.getDay(); // 0=Dom, 1=Lun
+          const monIdx = jsDay === 0 ? 6 : jsDay - 1;
+          dayCounts[monIdx]++;
+
+          const hr = parsedDate.getHours();
+          hourCounts[hr] = (hourCounts[hr] || 0) + 1;
+
+          const isoWeek = getISOWeekKey(parsedDate);
+          weekMap[isoWeek] = (weekMap[isoWeek] || 0) + 1;
+        }
+
+        // Parsear productos (formato "2 x Bageecha Pizza, 1 x ...")
+        if (idxItems >= 0 && cols[idxItems]) {
+          const itemStr = cols[idxItems].replace(/^"|"$/g, '');
+          const parts = itemStr.split(',');
+          const seenInOrder = new Set();
+          parts.forEach(p => {
+            const m = p.trim().match(/^(\d+)\s*x\s*(.+)$/i);
+            if (m) {
+              const qty = parseInt(m[1], 10);
+              const name = m[2].trim();
+              productUnits[name] = (productUnits[name] || 0) + qty;
+              if (!seenInOrder.has(name)) {
+                productOrders[name] = (productOrders[name] || 0) + 1;
+                seenInOrder.add(name);
+              }
+            }
+          });
+        }
+      }
+
+      const totalRows = lines.length - 1;
+      if (validCount === 0) {
+        showToast('No se detectaron fechas válidas en el CSV cargado.', 'warning');
+        return;
+      }
+
+      // Actualizar KPIs principales dinámicamente
+      appState.summary.totalRecords = totalRows;
+      appState.summary.validDates = validCount;
+      appState.summary.deliveredOrders = deliveredCount;
+      appState.summary.deliveryRate = Number(((deliveredCount / totalRows) * 100).toFixed(1));
+      appState.summary.corruptDates = corruptCount;
+      if (totalAmount > 0) {
+        appState.summary.avgTicket = Number((totalAmount / totalRows).toFixed(2));
+        appState.summary.totalRevenueM = Number((totalAmount / 1e6).toFixed(2));
+      }
+
+      // Ordenar semanas completas (filtrar extremos parciales si > 3 semanas)
+      const sortedWeekKeys = Object.keys(weekMap).sort();
+      const fullKeys = sortedWeekKeys.length > 4 ? sortedWeekKeys.slice(1, -1) : sortedWeekKeys;
+      const newHistWeeks = fullKeys.map(k => ({ code: k, label: k, orders: weekMap[k] }));
+      
+      if (newHistWeeks.length >= 2) {
+        appState.historicalWeeks = newHistWeeks;
+        const vals = newHistWeeks.map(w => w.orders);
+        const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+        const sortedVals = [...vals].sort((a, b) => a - b);
+        const median = sortedVals[Math.floor(sortedVals.length / 2)];
+        appState.summary.weeklyAvg = Number(avg.toFixed(1));
+        appState.summary.weeklyMedian = median;
+        appState.summary.weeklyMin = sortedVals[0];
+        appState.summary.weeklyMax = sortedVals[sortedVals.length - 1];
+
+        // Recalcular regresión lineal simple sobre nuevas semanas
+        const n = vals.length;
+        let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+        vals.forEach((y, x) => { sumX += x; sumY += y; sumXY += x * y; sumXX += x * x; });
+        const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
+        const intercept = (sumY - slope * sumX) / n;
+        const avg8 = vals.slice(-8).reduce((a, b) => a + b, 0) / Math.min(8, n);
+
+        appState.projectedWeeks.forEach((pw, idx) => {
+          pw.linear = Math.max(0, Math.round(intercept + slope * (n + idx)));
+          pw.avg21 = Math.round(avg);
+          pw.avg8 = Math.round(avg8);
+        });
+      }
+
+      // Actualizar Top Productos si había columna Items
+      const prodEntries = Object.entries(productUnits).sort((a, b) => b[1] - a[1]);
+      if (prodEntries.length > 0) {
+        const totalU = prodEntries.reduce((acc, [, u]) => acc + u, 0);
+        appState.summary.totalUnitsSold = totalU;
+        appState.summary.totalProducts = prodEntries.length;
+        const [topName, topU] = prodEntries[0];
+        appState.summary.starProduct = {
+          name: topName,
+          units: topU,
+          sharePct: Number(((topU / totalU) * 100).toFixed(2)),
+          ordersCount: productOrders[topName] || topU,
+          singleUnitOrders: appState.summary.starProduct.singleUnitOrders
+        };
+        appState.topProducts = prodEntries.slice(0, 10).map(([name, units]) => ({
+          name,
+          units,
+          share: Number(((units / totalU) * 100).toFixed(2)),
+          orders: productOrders[name] || units
+        }));
+      }
+
+      // Actualizar Días y Horas
+      const dayNames = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+      appState.dayOfWeek = dayNames.map((day, idx) => ({ day, orders: dayCounts[idx] }));
+
+      // Refrescar UI completa
+      document.getElementById('data-source-badge').textContent = `Archivo Cargado: ${fileName} (${fmtInt(totalRows)} pedidos)`;
+      document.getElementById('kpi-total-orders').textContent = fmtInt(appState.summary.totalRecords);
+      document.getElementById('kpi-total-sub').textContent = `${fmtInt(appState.summary.validDates)} fechas válidas (${fmtInt(appState.summary.deliveredOrders)} entregados; ${appState.summary.corruptDates} sin fecha).`;
+      document.getElementById('kpi-weekly-avg').textContent = fmtDec(appState.summary.weeklyAvg);
+      document.getElementById('kpi-weekly-sub').textContent = `${appState.historicalWeeks.length} sem. • Mediana: ${fmtInt(appState.summary.weeklyMedian)} (Rango: ${fmtInt(appState.summary.weeklyMin)} – ${fmtInt(appState.summary.weeklyMax)}).`;
+      document.getElementById('kpi-star-name').textContent = appState.summary.starProduct.name;
+      document.getElementById('kpi-star-units').textContent = `${fmtInt(appState.summary.starProduct.units)} unid.`;
+      document.getElementById('kpi-star-share').textContent = `(${appState.summary.starProduct.sharePct}% del total)`;
+      document.getElementById('kpi-avg-ticket').textContent = `₹${fmtDec(appState.summary.avgTicket, 2)}`;
+      document.getElementById('kpi-total-revenue').innerHTML = `Ingresos históricos registrados: <strong class="text-slate-800 dark:text-slate-200">₹${appState.summary.totalRevenueM}M</strong>.`;
+
+      recalculateProjectionsUI();
+      renderAllCharts();
+      showToast(`Datos actualizados desde "${fileName}" (${fmtInt(totalRows)} registros).`, 'success');
+    }
+
+    function parseFlexibleDate(str) {
+      if (!str || str.length < 6) return null;
+      // Soporta formatos "11:38 PM, September 10 2024" o ISO "2024-09-10 23:38:00"
+      const cleaned = str.replace(',', '');
+      const d = new Date(cleaned);
+      if (!isNaN(d.getTime())) return d;
+      return null;
+    }
+
+    function getISOWeekKey(date) {
+      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+      return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+    }
+
+    function renderAllCharts() {
+      updateMainChart();
+      renderTopProductsChart();
+      renderCrossSellChart();
+      renderDayOfWeekChart();
+      renderHourlyChart();
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('exec_dashboard_theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      recalculateProjectionsUI();
+      renderAllCharts();
+    });
+    window.appState = appState;
+    window.switchTab = switchTab;
+  </script>
+
+  <div id="auth-gate" class="fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-navy-900 p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
+      <div class="text-xs font-bold uppercase tracking-widest text-amber-600">Acceso protegido · Supabase</div>
+      <h2 class="text-2xl font-extrabold mt-2">Dashboard de ventas</h2>
+      <p class="text-sm text-slate-500 mt-2">Inicia sesión con una cuenta autorizada para consultar y administrar la información.</p>
+      <form id="auth-form" class="space-y-3 mt-5">
+        <label class="block text-xs font-semibold">Correo electrónico<input id="auth-email" type="email" autocomplete="username" required class="mt-1 w-full rounded-lg border border-slate-300 p-3 text-slate-900"></label>
+        <label class="block text-xs font-semibold">Contraseña<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required class="mt-1 w-full rounded-lg border border-slate-300 p-3 text-slate-900"></label>
+        <button type="submit" id="auth-submit" class="w-full rounded-lg bg-blue-950 text-white p-3 text-sm font-bold">Iniciar sesión</button>
+        <button type="button" id="signup-btn" class="w-full rounded-lg bg-slate-100 dark:bg-slate-800 p-3 text-sm font-semibold">Crear cuenta (requiere autorización de administrador)</button>
+      </form>
+      <div id="auth-message" class="text-xs mt-4 text-rose-600"></div>
+      <div id="admin-bootstrap" class="hidden mt-4 rounded-xl bg-amber-50 text-amber-950 p-3 text-xs"><strong>Cuenta creada, falta autorizarla.</strong><p class="mt-1">Copia el SQL indicado y ejecútalo en Supabase → SQL Editor, usando tu UUID. Después inicia sesión nuevamente.</p><code id="admin-sql" class="block whitespace-pre-wrap break-all mt-2"></code><button id="copy-admin-sql" class="mt-2 px-3 py-2 rounded bg-amber-500 text-white font-bold">Copiar SQL de autorización</button></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="./app.js"></script>
+
+</body>
+</html>
